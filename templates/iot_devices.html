@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}IoT Devices{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:2rem;">Connected IoT Devices</h2>
+<div class="device-grid">
+    {% for device in devices %}
+    <div class="device-card {{ device['status'] }}">
+        <div class="device-header">
+            <strong>{{ device['device_name'] }}</strong>
+            <span class="device-status {{ device['security_status'] }}">{{ device['security_status'] }}</span>
+        </div>
+        <p>Type: {{ device['device_type'] }}</p>
+        <p>Status: <span style="color:{% if device['status']=='online' %}#00ff64{% else %}#ff4d6d{% endif %}">{{ device['status'] }}</span></p>
+        <p>Last Active: {{ device['last_active'] }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

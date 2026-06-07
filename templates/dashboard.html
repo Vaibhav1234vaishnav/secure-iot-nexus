@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+            <h3>{{ user_count }}</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📡</div>
+        <div class="stat-content">
+            <h3>{{ device_count }}</h3>
+            <p>IoT Devices</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <div class="stat-content">
+            <h3>{{ file_count }}</h3>
+            <p>Stored Records</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🔍</div>
+        <div class="stat-content">
+            <h3>{{ search_count }}</h3>
+            <p>Total Searches</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🛡️</div>
+        <div class="stat-content">
+            <h3 style="font-size:1.2rem;">{{ security_status }}</h3>
+            <p>Security Status</p>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+    <div class="glass-panel">
+        <h3>Recent Searches</h3>
+        <ul class="activity-list">
+            {% for log in recent_searches %}
+            <li><span>{{ log['query'] }}</span> <small>{{ log['name'] }}</small></li>
+            {% else %}
+            <li>No recent searches</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="glass-panel">
+        <h3>Recent Files</h3>
+        <ul class="activity-list">
+            {% for file in recent_files %}
+            <li><span>{{ file['original_filename'] }}</span> <small>{{ file['upload_time'] }}</small></li>
+            {% else %}
+            <li>No files uploaded yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

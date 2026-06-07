@@ -1,0 +1,107 @@
+/* Dashboard Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(155,77,255,0.3);
+}
+
+.stat-icon {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-content h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.stat-content p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Recent activity list */
+.activity-list {
+    list-style: none;
+}
+
+.activity-list li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+/* Charts containers */
+.chart-container {
+    position: relative;
+    margin: 1.5rem 0;
+    height: 300px;
+}
+
+/* IoT Device cards */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.device-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: 0.3s;
+}
+
+.device-card.online { border-left: 4px solid #00ff64; }
+.device-card.offline { border-left: 4px solid #ff4d6d; }
+.device-card.warning { border-left: 4px solid orange; }
+
+.device-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.device-status {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.device-status.secure { background: rgba(0,255,100,0.2); color: #00ff64; }
+.device-status.vulnerable { background: rgba(255,166,0,0.2); color: orange; }
+.device-status.compromised { background: rgba(255,77,109,0.2); color: #ff4d6d; }
+
+/* Permission form inline */
+.inline-form {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}

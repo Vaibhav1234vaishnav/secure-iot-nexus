@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="glass-panel" style="max-width:500px; margin:2rem auto;">
+    <h2>My Profile</h2>
+    <div style="margin-top:1.5rem;">
+        <p><strong>Name:</strong> {{ user['name'] }}</p>
+        <p><strong>Email:</strong> {{ user['email'] }}</p>
+        <p><strong>Role:</strong> {{ user['role'] | replace('_', ' ') | title }}</p>
+        <p><strong>Account Created:</strong> {{ user['created_at'] }}</p>
+    </div>
+</div>
+{% endblock %}

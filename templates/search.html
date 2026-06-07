@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Search IoT Data{% endblock %}
+{% block content %}
+<div class="glass-panel" style="margin-bottom:2rem;">
+    <form method="POST" style="display:flex; gap:1rem;">
+        <input type="text" name="query" class="form-control" placeholder="Search encrypted IoT records..." value="{{ query }}" style="flex:1;">
+        <button type="submit" class="btn-primary">Search</button>
+    </form>
+</div>
+
+{% if results %}
+<div class="glass-panel">
+    <h3>Search Results ({{ results|length }})</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Record ID</th>
+                    <th>File Name</th>
+                    <th>Encrypted Data (Preview)</th>
+                    <th>Timestamp</th>
+                    <th>Owner ID</th>
+                    <th>Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in results %}
+                <tr>
+                    <td>{{ file['id'] }}</td>
+                    <td>{{ file['original_filename'] }}</td>
+                    <td style="font-family:monospace; color:#9b4dff;">AES256:{{ file['filename'][:20] }}...</td>
+                    <td>{{ file['upload_time'] }}</td>
+                    <td>{{ file['owner_id'] }}</td>
+                    <td><span class="device-status secure">Authorized</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% elif query %}
+<div class="glass-panel"><p>No records match your query.</p></div>
+{% endif %}
+{% endblock %}

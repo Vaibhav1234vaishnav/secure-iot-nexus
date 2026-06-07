@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Manage Permissions{% endblock %}
+{% block content %}
+<div class="glass-panel">
+    <h2>File Access Permissions</h2>
+
+    <h3>Grant Access</h3>
+    <form method="POST" class="inline-form">
+        <select name="user_id" class="form-control" required style="width:200px;">
+            <option value="">Select User</option>
+            {% for u in users %}
+            {% if u['role'] != 'admin' %}
+            <option value="{{ u['id'] }}">{{ u['name'] }} ({{ u['role'] }})</option>
+            {% endif %}
+            {% endfor %}
+        </select>
+        <select name="file_id" class="form-control" required style="width:250px;">
+            <option value="">Select File</option>
+            {% for f in files %}
+            <option value="{{ f['id'] }}">{{ f['original_filename'] }}</option>
+            {% endfor %}
+        </select>
+        <input type="hidden" name="action" value="grant">
+        <button type="submit" class="btn-primary">Grant Access</button>
+    </form>
+
+    <h3 style="margin-top:2rem;">Current Permissions</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr><th>User</th><th>File</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for perm in permissions %}
+                <tr>
+                    <td>{{ perm['user_name'] }}</td>
+                    <td>{{ perm['original_filename'] }}</td>
+                    <td>
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="user_id" value="{{ perm['user_id'] }}">
+                            <input type="hidden" name="file_id" value="{{ perm['file_id'] }}">
+                            <input type="hidden" name="action" value="revoke">
+                            <button type="submit" class="btn-danger" style="padding:0.2rem 0.8rem;">Revoke</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3">No permissions granted.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

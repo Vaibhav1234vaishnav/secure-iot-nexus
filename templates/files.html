@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Files{% endblock %}
+{% block content %}
+<div class="glass-panel">
+    <h2>Uploaded Files</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Upload Time</th>
+                    <th>Owner ID</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                <tr>
+                    <td>{{ file['original_filename'] }}</td>
+                    <td>{{ file['upload_time'] }}</td>
+                    <td>{{ file['owner_id'] }}</td>
+                    <td>
+                        <a href="{{ url_for('download_file', file_id=file['id']) }}" class="btn-secondary" style="padding:0.3rem 0.8rem;">Download</a>
+                        {% if current_user['role'] == 'admin' or file['owner_id'] == current_user['id'] %}
+                        <form method="POST" action="{{ url_for('delete_file', file_id=file['id']) }}" style="display:inline;">
+                            <button type="submit" class="btn-danger" style="padding:0.3rem 0.8rem;">Delete</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No files found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

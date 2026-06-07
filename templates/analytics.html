@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:2rem;">Analytics Dashboard</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+    <div class="glass-panel">
+        <h3>Upload Statistics</h3>
+        <div class="chart-container"><canvas id="uploadChart"></canvas></div>
+    </div>
+    <div class="glass-panel">
+        <h3>User Distribution</h3>
+        <div class="chart-container"><canvas id="userChart"></canvas></div>
+    </div>
+    <div class="glass-panel">
+        <h3>Search Activity</h3>
+        <div class="chart-container"><canvas id="searchChart"></canvas></div>
+    </div>
+    <div class="glass-panel">
+        <h3>Device Types</h3>
+        <div class="chart-container"><canvas id="deviceChart"></canvas></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const UPLOAD_LABELS = {{ upload_stats['labels'] | tojson }};
+    const UPLOAD_DATA = {{ upload_stats['data'] | tojson }};
+    const USER_LABELS = {{ user_stats['labels'] | tojson }};
+    const USER_DATA = {{ user_stats['data'] | tojson }};
+    const SEARCH_LABELS = {{ search_stats['labels'] | tojson }};
+    const SEARCH_DATA = {{ search_stats['data'] | tojson }};
+    const DEVICE_LABELS = {{ device_stats['labels'] | tojson }};
+    const DEVICE_DATA = {{ device_stats['data'] | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
